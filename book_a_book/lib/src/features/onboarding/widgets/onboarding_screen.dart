@@ -21,12 +21,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int firstStep = 1;
 
-  final List<Widget> _pages = [
-    const WelcomeScreen(),
-    const HowItWorksScreen(), // Distinct Layout 1: e.g., Hero image + text
-    const GenreSelectionScreen(), // DistinctGenreSelectionScreen Layout 2: e.g., Feature checklist + card
-    const LocationOnboardingScreen(), // Distinct Layout 3: e.g., Interactive preview + button
-  ];
+  late final List<Widget> _pages;
+
+  void _nextpage() {
+    if (!_pageController.hasClients) return;
+    _pageController.nextPage(
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  @override
+  void initState() {
+    _pages = [
+      WelcomeScreen(onContinue: _nextpage),
+      GenreSelectionScreen(onContinue: _nextpage),
+
+      HowItWorksScreen(onContinue: _nextpage),
+
+      const LocationOnboardingScreen(),
+    ];
+    super.initState();
+  }
 
   @override
   void dispose() {
@@ -38,58 +54,37 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.surface,
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: Insets.md),
-        child: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: PageView.builder(
-                  controller: _pageController,
-                  itemCount: _pages.length,
-                  onPageChanged: (index) => setState(() {
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: PageView.builder(
+                controller: _pageController,
+                scrollDirection: Axis.horizontal,
+                physics: PageScrollPhysics(),
+                itemCount: _pages.length,
+                onPageChanged: (index) {
+                  setState(() {
                     firstStep = index;
-                  }),
-                  itemBuilder: (context, index) => _pages[index],
+                  });
+                },
+                itemBuilder: (context, index) => Padding(
+                  padding: EdgeInsets.symmetric(horizontal: Insets.md),
+                  child: _pages[index],
                 ),
               ),
-              if (widget.header != null)
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    Insets.md,
-                    Insets.sm,
-                    Insets.md,
-                    0,
-                  ),
-                  child: widget.header,
+            ),
+            if (widget.header != null)
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  Insets.md,
+                  Insets.sm,
+                  Insets.md,
+                  0,
                 ),
-              // Padding(
-              //   padding: EdgeInsets.fromLTRB(Insets.md, Insets.md, Insets.md, 0),
-              //   child: Row(
-              //     children: [
-              //       if (widget.showBack)
-              //       //   IconButton(
-              //       //     tooltip: 'Back',
-              //       //     onPressed: () => _pages.length > 1
-              //       //         ? _pageController.previousPage(
-              //       //             duration: const Duration(milliseconds: 300),
-              //       //             curve: Curves.easeInOut,
-              //       //           )
-              //       //         : null,
-              //       //     icon: const Icon(Icons.arrow_back),
-              //       //   )
-              //       // else
-              //       //   48.w.horizontalSpace,
-              //       // const Spacer(),
-              //       // Container(
-              //       //   color: Colors.red,
-              //       //   child: OnboardingProgressDots(step: widget.step),
-              //       // ),
-              //     ],
-              //   ),
-              // ),
-            ],
-          ),
+                child: widget.header,
+              ),
+          ],
         ),
       ),
     );

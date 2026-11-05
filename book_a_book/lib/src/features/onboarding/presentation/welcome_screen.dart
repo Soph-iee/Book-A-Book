@@ -4,11 +4,10 @@ import 'package:book_a_book/src/core/widgets/buttons.dart';
 import 'package:book_a_book/src/features/onboarding/widgets/onboarding_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
-
+  const WelcomeScreen({super.key, required this.onContinue});
+  final VoidCallback onContinue;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -43,7 +42,7 @@ class WelcomeScreen extends StatelessWidget {
           label: 'Choose your genres',
           icon: Icons.arrow_forward,
           expand: true,
-          onPressed: () => context.go('/onboarding/genres'),
+          onPressed: onContinue,
         ),
         Insets.xl.verticalSpace,
         // TextLinkButton(

@@ -107,110 +107,119 @@ class _LocationOnboardingScreenState
   @override
   Widget build(BuildContext context) {
     final controller = ref.read(onboardingControllerProvider);
-    return Column(
-      children: [
-        const OnboardingTitle('Find books around you.'),
-        Insets.sm.verticalSpace,
-        const OnboardingBody(
-          'We use your neighbourhood to find books close enough to share.',
-        ),
-        Insets.lg.verticalSpace,
-        Container(
-          padding: EdgeInsets.all(Insets.lg),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: AppRadius.lgAll,
-            border: Border.all(color: AppColors.cardBorder),
-          ),
-          child: Column(
-            children: [
-              const OnboardingLocationPreview(),
-              Insets.lg.verticalSpace,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Scaffold(
+      backgroundColor: AppColors.surface,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const OnboardingTitle('Find books around you.'),
+            Insets.sm.verticalSpace,
+            const OnboardingBody(
+              'We use your neighbourhood to find books close enough to share.',
+            ),
+            Insets.lg.verticalSpace,
+            Container(
+              padding: EdgeInsets.all(Insets.lg),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: AppRadius.lgAll,
+                border: Border.all(color: AppColors.cardBorder),
+              ),
+              child: Column(
                 children: [
-                  Text('Search radius', style: AppTextStyle.featureTitle),
-                  Text(
-                    '${controller.radius} km',
-                    style: AppTextStyle.featureTitle.copyWith(
-                      color: AppColors.brandGreen,
-                    ),
+                  const OnboardingLocationPreview(),
+                  Insets.lg.verticalSpace,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('Search radius', style: AppTextStyle.featureTitle),
+                      Text(
+                        '${controller.radius} km',
+                        style: AppTextStyle.featureTitle.copyWith(
+                          color: AppColors.brandGreen,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Slider(
+                    value: [2, 5, 10, 20].indexOf(controller.radius).toDouble(),
+                    max: 3,
+                    divisions: 3,
+                    label: '${controller.radius} kilometres',
+                    onChanged: (value) => ref
+                        .read(onboardingControllerProvider)
+                        .setRadius([2, 5, 10, 20][value.round()]),
+                  ),
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('2 km'),
+                      Text('5 km'),
+                      Text('10 km'),
+                      Text('20 km'),
+                    ],
                   ),
                 ],
               ),
-              Slider(
-                value: [2, 5, 10, 20].indexOf(controller.radius).toDouble(),
-                max: 3,
-                divisions: 3,
-                label: '${controller.radius} kilometres',
-                onChanged: (value) => ref
-                    .read(onboardingControllerProvider)
-                    .setRadius([2, 5, 10, 20][value.round()]),
-              ),
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('2 km'),
-                  Text('5 km'),
-                  Text('10 km'),
-                  Text('20 km'),
-                ],
+            ),
+            if (_manual) ...[
+              Insets.md.verticalSpace,
+              AppTextField(
+                controller: _areaController,
+                label: 'Your area',
+                hint: 'Yaba, Lagos',
               ),
             ],
-          ),
-        ),
-        if (_manual) ...[
-          Insets.md.verticalSpace,
-          AppTextField(
-            controller: _areaController,
-            label: 'Your area',
-            hint: 'Yaba, Lagos',
-          ),
-        ],
-        if (_error != null) ...[
-          Insets.sm.verticalSpace,
-          Text(
-            _error!,
-            style: AppTextStyle.statLabel.copyWith(color: AppColors.error),
-          ),
-        ],
-        Insets.md.verticalSpace,
-        Row(
-          children: [
-            Icon(
-              Icons.shield_outlined,
-              color: AppColors.brandGreen,
-              size: 22.w,
-            ),
-            Insets.sm.horizontalSpace,
-            Expanded(
-              child: Text(
-                'Only a neighbourhood-level area is shown to other readers.',
-                style: AppTextStyle.body.copyWith(color: AppColors.inkMuted),
+            if (_error != null) ...[
+              Insets.sm.verticalSpace,
+              Text(
+                _error!,
+                style: AppTextStyle.statLabel.copyWith(color: AppColors.error),
               ),
+            ],
+            Insets.md.verticalSpace,
+            Row(
+              children: [
+                Icon(
+                  Icons.shield_outlined,
+                  color: AppColors.brandGreen,
+                  size: 22.w,
+                ),
+                Insets.sm.horizontalSpace,
+                Expanded(
+                  child: Text(
+                    'Only a neighbourhood-level area is shown to other readers.',
+                    style: AppTextStyle.body.copyWith(
+                      color: AppColors.inkMuted,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Insets.lg.verticalSpace,
+            PrimaryButton(
+              label: _manual ? 'Continue' : 'Use my location',
+              icon: _manual ? Icons.arrow_forward : Icons.my_location_outlined,
+              expand: true,
+              isLoading: _loading,
+              onPressed: _loading
+                  ? null
+                  : (_manual ? _continueManually : _useLocation),
+            ),
+            TextLinkButton(
+              label: _manual
+                  ? 'Use my location instead'
+                  : 'Enter my area manually',
+              onPressed: _loading
+                  ? null
+                  : () => setState(() {
+                      _manual = !_manual;
+                      _error = null;
+                    }),
             ),
           ],
         ),
-        Insets.lg.verticalSpace,
-        PrimaryButton(
-          label: _manual ? 'Continue' : 'Use my location',
-          icon: _manual ? Icons.arrow_forward : Icons.my_location_outlined,
-          expand: true,
-          isLoading: _loading,
-          onPressed: _loading
-              ? null
-              : (_manual ? _continueManually : _useLocation),
-        ),
-        TextLinkButton(
-          label: _manual ? 'Use my location instead' : 'Enter my area manually',
-          onPressed: _loading
-              ? null
-              : () => setState(() {
-                  _manual = !_manual;
-                  _error = null;
-                }),
-        ),
-      ],
+      ),
     );
   }
 }

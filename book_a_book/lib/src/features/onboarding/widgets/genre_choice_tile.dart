@@ -9,12 +9,14 @@ class GenreChoiceTile extends StatelessWidget {
     super.key,
     required this.name,
     required this.icon,
+    required this.iconColor,
     required this.selected,
     required this.onTap,
   });
 
   final String name;
   final IconData icon;
+  final Color iconColor;
   final bool selected;
   final VoidCallback onTap;
 
@@ -45,7 +47,7 @@ class GenreChoiceTile extends StatelessWidget {
                 backgroundColor: selected
                     ? AppColors.white
                     : AppColors.onboardingGreen,
-                child: Icon(icon, color: AppColors.brandGreen, size: 24.w),
+                child: Icon(icon, color: iconColor, size: 24.w),
               ),
             ),
             if (selected)
