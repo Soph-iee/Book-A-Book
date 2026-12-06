@@ -9,12 +9,14 @@ class GenreChoiceTile extends StatelessWidget {
     super.key,
     required this.name,
     required this.icon,
+    required this.iconColor,
     required this.selected,
     required this.onTap,
   });
 
   final String name;
   final IconData icon;
+  final Color iconColor;
   final bool selected;
   final VoidCallback onTap;
 
@@ -41,17 +43,21 @@ class GenreChoiceTile extends StatelessWidget {
             Align(
               alignment: Alignment.topLeft,
               child: CircleAvatar(
-                radius: 26.w,
+                radius: 20.w,
                 backgroundColor: selected
                     ? AppColors.white
                     : AppColors.onboardingGreen,
-                child: Icon(icon, color: AppColors.brandGreen, size: 24.w),
+                child: Icon(icon, color: iconColor, size: 24.w),
               ),
             ),
             if (selected)
-              const Align(
+              Align(
                 alignment: Alignment.topRight,
-                child: Icon(Icons.check_circle, color: AppColors.brandGreen),
+                child: Icon(
+                  Icons.check_circle,
+                  color: AppColors.brandGreen,
+                  size: 24.sp,
+                ),
               ),
             Align(
               alignment: Alignment.bottomLeft,

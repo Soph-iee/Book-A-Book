@@ -1,8 +1,3 @@
-/// Domain model for a book.
-///
-/// This is hand-mapped on purpose. `fromMap` is the boundary between Postgres'
-/// `snake_case` columns and Dart's `camelCase` fields, and it is the one place
-/// a schema change should ever break the app.
 class Book {
   const Book({
     required this.id,
@@ -16,6 +11,13 @@ class Book {
     this.aiSummary,
     this.genre,
     this.whyRead,
+    this.publicationYear,
+    this.description,
+    this.readerNote,
+    this.availableFrom,
+    this.availableUntil,
+    this.maxLendingDays,
+    this.meetupArea,
     this.tags = const [],
     this.createdAt,
     this.owner,
@@ -35,6 +37,13 @@ class Book {
   final String? aiSummary;
   final String? genre;
   final String? whyRead;
+  final int? publicationYear;
+  final String? description;
+  final String? readerNote;
+  final DateTime? availableFrom;
+  final DateTime? availableUntil;
+  final int? maxLendingDays;
+  final String? meetupArea;
   final List<String> tags;
   final DateTime? createdAt;
 
@@ -60,6 +69,13 @@ class Book {
       aiSummary: map['ai_summary'] as String?,
       genre: map['genre'] as String?,
       whyRead: map['why_read'] as String?,
+      publicationYear: map['publication_year'] as int?,
+      description: map['description'] as String?,
+      readerNote: map['reader_note'] as String?,
+      availableFrom: Book.dateTime(map['available_from']),
+      availableUntil: Book.dateTime(map['available_until']),
+      maxLendingDays: map['max_lending_days'] as int?,
+      meetupArea: map['meetup_area'] as String?,
       tags: Book.stringList(map['tags']),
       createdAt: Book.dateTime(map['created_at']),
       owner: map['owner'] is Map<String, dynamic>
@@ -91,6 +107,13 @@ class Book {
     List<String>? coverImageUrls,
     BookCondition? condition,
     BookStatus? status,
+    int? publicationYear,
+    String? description,
+    String? readerNote,
+    DateTime? availableFrom,
+    DateTime? availableUntil,
+    int? maxLendingDays,
+    String? meetupArea,
     String? genre,
     String? whyRead,
     List<String>? tags,
@@ -107,14 +130,19 @@ class Book {
       aiSummary: aiSummary,
       genre: genre ?? this.genre,
       whyRead: whyRead ?? this.whyRead,
+      publicationYear: publicationYear ?? this.publicationYear,
+      description: description ?? this.description,
+      readerNote: readerNote ?? this.readerNote,
+      availableFrom: availableFrom ?? this.availableFrom,
+      availableUntil: availableUntil ?? this.availableUntil,
+      maxLendingDays: maxLendingDays ?? this.maxLendingDays,
+      meetupArea: meetupArea ?? this.meetupArea,
       tags: tags ?? this.tags,
       createdAt: createdAt,
       owner: owner,
     );
   }
 
-  /// PostgREST returns `text[]` as a JSON array, but be defensive: a raw
-  /// Postgres array literal (`{"a","b"}`) can still arrive from an RPC.
   static List<String> stringList(Object? value) {
     if (value is List) {
       return value.map((e) => e.toString()).toList(growable: false);
@@ -142,11 +170,6 @@ class Book {
   int get hashCode => id.hashCode;
 }
 
-/// A lightweight slice of `profiles`, embedded in book queries.
-///
-/// Deliberately *not* the full `Profile` model: keeping it local means the
-/// books feature does not import the profile feature, so the two stay
-/// independently changeable.
 class BookOwner {
   const BookOwner({
     required this.id,

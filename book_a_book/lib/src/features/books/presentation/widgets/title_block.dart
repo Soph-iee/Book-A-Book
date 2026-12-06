@@ -25,21 +25,22 @@ class TitleBlock extends StatelessWidget {
         Insets.xs.verticalSpace,
         Text(
           book.author,
-          style: AppTextStyle.body.copyWith(color: AppColors.inkMuted),
+          style: AppTextStyle.cardTitle.copyWith(color: AppColors.brandGreen),
         ),
         Insets.md.verticalSpace,
         Wrap(
           spacing: Insets.sm,
           runSpacing: Insets.sm,
-          children: [
-            DetailChip(label: book.status.label, filled: book.isAvailable),
-            DetailChip(label: book.condition.label),
-            if (book.genre != null && book.genre!.isNotEmpty)
-              DetailChip(label: book.genre!),
-          ],
+          children: _tags.map((tag) => DetailChip(label: tag)).toList(),
         ),
       ],
     );
+  }
+
+  List<String> get _tags {
+    if (book.tags.isNotEmpty) return book.tags;
+    final genre = book.genre;
+    return genre == null || genre.isEmpty ? const [] : [genre];
   }
 }
 
@@ -60,7 +61,7 @@ class DetailChip extends StatelessWidget {
     final chip = Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
       decoration: BoxDecoration(
-        color: filled ? AppColors.brandGreen : AppColors.cream,
+        color: filled ? AppColors.brandGreen : AppColors.onboardingGreen,
         borderRadius: AppRadius.pillAll,
       ),
       child: Text(

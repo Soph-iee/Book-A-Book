@@ -71,13 +71,18 @@ class AuthRepository {
     required String email,
     required String password,
     required String name,
+    String? phoneNumber,
     String? redirectTo = kEmailRedirectTo,
   }) {
     return _db.run(() async {
       final response = await _db.auth.signUp(
         email: email,
         password: password,
-        data: {'name': name},
+        data: {
+          'name': name,
+          if (phoneNumber != null && phoneNumber.trim().isNotEmpty)
+            'phone_number': phoneNumber.trim(),
+        },
         emailRedirectTo: redirectTo ?? kEmailRedirectTo,
       );
       final user = response.user;

@@ -1,3 +1,5 @@
+import 'package:book_a_book/src/core/helper/helpers.dart';
+import 'package:book_a_book/src/features/books/domain/book_listing_draft.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/failure.dart';
@@ -7,23 +9,13 @@ import '../../../core/supabase/tables.dart';
 import '../domain/book.dart';
 import 'models/book_api_model.dart';
 
-/// All book data access. Nothing above this layer knows Supabase exists.
-///
-/// Every method returns domain types ([Book]), never `Map<String, dynamic>` —
-/// that is what stops PostgREST's shape leaking into your widgets.
 class BooksRepository {
   const BooksRepository(this._db);
 
   final SupabaseAdapter _db;
 
-  /// Embedded select. Because `books.owner_id` has exactly one foreign key to
-  /// `profile`, PostgREST can resolve `owner:profile(...)` without a hint.
-  /// Tables with two FKs to the same table (like `book_requests`) need the
-  /// explicit constraint name instead.
   static const String _withOwner =
       '*, owner:${Tables.profile}(id, name, avatar_url, location_text)';
-
-  // ---------------------------------------------------------------- read
 
   Future<List<Book>> fetchAvailable({int limit = 20, int offset = 0}) {
     return _db.run(() async {
@@ -40,8 +32,6 @@ class BooksRepository {
 
   Future<Book> fetchById(int id) {
     return _db.run(() async {
-      // `.single()` throws PGRST116 when there is no row, which the adapter
-      // maps to NotFoundFailure.
       final row = await _db
           .from(Tables.books)
           .select(_withOwner)
@@ -64,7 +54,6 @@ class BooksRepository {
     });
   }
 
-  /// Distinct, non-null genres across available books.
   Future<List<String>> fetchAvailableGenres() {
     return _db.run(() async {
       final rows = await _db
@@ -77,10 +66,6 @@ class BooksRepository {
     });
   }
 
-  /// Case-insensitive search across title and author.
-  ///
-  /// `.or()` takes a PostgREST filter string, and commas separate its terms —
-  /// so a comma in user input would corrupt the filter. Strip them.
   Future<List<Book>> search(String query, {int limit = 20}) {
     final term = query.trim().replaceAll(',', ' ');
     if (term.isEmpty) return fetchAvailable(limit: limit);
@@ -96,11 +81,6 @@ class BooksRepository {
     });
   }
 
-  /// Realtime feed of available books.
-  ///
-  /// Caveat worth knowing: `.stream()` talks to the realtime socket, not
-  /// PostgREST, so it cannot do embedded joins — `owner` will always be null
-  /// here. Use [fetchAvailable] when you need the owner's name.
   Stream<List<BookApiModel>> watchAvailable() {
     return _db
         .stream(Tables.books)
@@ -110,10 +90,43 @@ class BooksRepository {
         .handleError((Object error) => throw Failure.from(error));
   }
 
-  // --------------------------------------------------------------- write
+  Future<Book> createListing(
+    BookListingDraft draft, {
+    required int ownerId,
+    String? aiSummary,
+    String? whyRead,
+    String? genre,
+    List<String> tags = const [],
+  }) {
+    return _db.run(() async {
+      final row = await _db
+          .from(Tables.books)
+          .insert({
+            'owner_id': ownerId,
+            'title': draft.title.trim(),
+            'author': draft.author.trim(),
+            'isbn': draft.isbn,
+            'cover_image_url': <String>[],
+            'condition': draft.condition.dbValue,
+            'status': BookStatus.available.dbValue,
+            'publication_year': draft.publicationYear,
+            'description': draft.description,
+            'reader_note': draft.readerNote,
+            'available_from': dateOnly(draft.availableFrom),
+            'available_until': dateOnly(draft.availableUntil),
+            'max_lending_days': draft.maxLendingDays,
+            'meetup_area': draft.meetupArea,
+            'ai_summary': aiSummary,
+            'why_read': whyRead,
+            'genre': genre,
+            'tags': tags,
+          })
+          .select(_withOwner)
+          .single();
+      return BookApiModel.fromMap(row).toDomain();
+    });
+  }
 
-  /// `.select().single()` after an insert returns the created row, so you get
-  /// the database-generated `id` and `created_at` back in one round trip.
   Future<Book> create(Book book) {
     return _db.run(() async {
       final row = await _db
@@ -145,12 +158,6 @@ class BooksRepository {
     });
   }
 
-  /// Borrowing must check availability, create a request and flip the book's
-  /// status atomically — three statements that cannot be three HTTP calls, or
-  /// two users race and both "borrow" the same copy.
-  ///
-  /// So this is the one operation that is real SQL, living in
-  /// `supabase/migrations/` as a `plpgsql` function and invoked by name.
   Future<void> borrow(int bookId) {
     return _db.rpc<void>(Rpcs.borrowBook, params: {'p_book_id': bookId});
   }

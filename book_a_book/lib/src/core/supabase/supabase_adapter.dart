@@ -51,6 +51,13 @@ class SupabaseAdapter {
     return run(() => _client.rpc<T>(function, params: params));
   }
 
+  Future<FunctionResponse> invokeFunction(
+    String name, {
+    Map<String, dynamic>? body,
+  }) {
+    return run(() => _client.functions.invoke(name, body: body));
+  }
+
   /// A realtime stream of rows. Emits immediately, then on every change.
   ///
   /// Note this bypasses [run]: errors arrive on the stream's error channel, so

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:book_a_book/src/core/widgets/async_value_view.dart';
 import 'package:book_a_book/src/features/books/domain/book.dart';
 import 'package:book_a_book/src/features/books/presentation/view_models/books_view_model.dart';
@@ -41,34 +43,34 @@ class AvailableSection extends ConsumerWidget {
           ),
         ),
         Insets.sm.verticalSpace,
-        SizedBox(
-          height: 260.h,
-          child: AsyncValueView<List<Book>>(
-            value: asyncBooks,
-            onRetry: () => ref.invalidate(booksViewModelProvider),
-            builder: (books) {
-              if (books.isEmpty) {
-                return const EmptyStateView(
-                  message: 'No books available right now.',
-                );
-              }
-              return ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.symmetric(horizontal: Insets.md),
-                itemCount: books.length,
-                separatorBuilder: (_, _) => Insets.md.horizontalSpace,
-                itemBuilder: (context, i) {
-                  final entry = books[i];
-                  return BookCard(
-                    book: entry,
-                    ownerLocation: entry.owner?.locationText,
-                    ownerRating: null,
-                    onTap: () => context.go(AppRoute.bookDetailPath(entry.id)),
-                  );
-                },
+        AsyncValueView<List<Book>>(
+          value: asyncBooks,
+          onRetry: () => ref.invalidate(booksViewModelProvider),
+          builder: (books) {
+            if (books.isEmpty) {
+              return const EmptyStateView(
+                message: 'No books available right now.',
               );
-            },
-          ),
+            }
+            return SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.symmetric(horizontal: Insets.md),
+              child: Row(
+                children: [
+                  for (var i = 0; i < min(books.length, 5); i++) ...[
+                    if (i > 0) Insets.md.horizontalSpace,
+                    BookCard(
+                      book: books[i],
+                      ownerLocation: books[i].owner?.locationText,
+                      ownerRating: null,
+                      onTap: () =>
+                          context.push(AppRoute.bookDetailPath(books[i].id)),
+                    ),
+                  ],
+                ],
+              ),
+            );
+          },
         ),
       ],
     );

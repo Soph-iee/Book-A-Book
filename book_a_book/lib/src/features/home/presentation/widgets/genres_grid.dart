@@ -84,11 +84,6 @@ class GenresGrid extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Genres',
-            style: AppTextStyle.sectionTitle.copyWith(color: AppColors.ink),
-          ),
-          Insets.sm.verticalSpace,
           asyncGenres.when(
             loading: () => const GridSkeleton(),
             error: (_, _) => const GridError(),

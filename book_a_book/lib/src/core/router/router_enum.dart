@@ -8,7 +8,10 @@ enum AppRoute {
   signIn('/sign-in'),
   signUp('/sign-up'),
   locationGate('/location-gate'),
+  listBook('/list-book'),
   books('/books'),
+  borrowDates('/books/:id/borrow-dates'),
+  borrowConfidence('/books/:id/borrow-confidence'),
   bookDetail('/books/:id');
 
   const AppRoute(this.path);

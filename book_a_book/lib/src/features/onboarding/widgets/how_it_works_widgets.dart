@@ -17,7 +17,7 @@ class OnboardingStepsPanel extends StatelessWidget {
       ),
       (
         'Request and meet safely.',
-        'Arrange a convenient public handover.',
+        'Arrange a convenient public \n handover.',
         Icons.handshake_outlined,
       ),
       (
@@ -29,7 +29,7 @@ class OnboardingStepsPanel extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(Insets.lg),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: Colors.white,
         borderRadius: AppRadius.lgAll,
       ),
       child: Column(
@@ -44,7 +44,21 @@ class OnboardingStepsPanel extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(item.$3, color: AppColors.brandGreen, size: 28.w),
+                  Container(
+                    width: 40.w,
+                    height: 40.w,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: Color(0xfff6f3f2),
+                      borderRadius: AppRadius.pillAll,
+                      border: Border.all(color: Color(0xFF84a98c), width: 1.w),
+                    ),
+                    child: Icon(
+                      item.$3,
+                      color: AppColors.brandGreen,
+                      size: 20.w,
+                    ),
+                  ),
                   Insets.md.horizontalSpace,
                   Expanded(
                     child: Column(
@@ -68,31 +82,4 @@ class OnboardingStepsPanel extends StatelessWidget {
       ),
     );
   }
-}
-
-class OnboardingTrustNote extends StatelessWidget {
-  const OnboardingTrustNote({super.key});
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(Insets.md),
-    decoration: BoxDecoration(
-      color: AppColors.onboardingGreen,
-      borderRadius: AppRadius.mdAll,
-      border: Border.all(color: AppColors.brandGreen),
-    ),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Icon(Icons.shield_outlined, color: AppColors.brandGreen),
-        8.horizontalSpace,
-        Expanded(
-          child: Text(
-            'Trust note: Your deposit is returned when the book comes back in the agreed condition.',
-            style: AppTextStyle.body.copyWith(color: AppColors.brandGreen),
-          ),
-        ),
-      ],
-    ),
-  );
 }
