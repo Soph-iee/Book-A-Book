@@ -35,17 +35,11 @@ class ConditionPhotoGallery extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _ConditionPhotoTile(
-                  photo: photos[1],
-                  aspectRatio: 1.2,
-                ),
+                child: _ConditionPhotoTile(photo: photos[1], aspectRatio: 1.2),
               ),
               Insets.sm.horizontalSpace,
               Expanded(
-                child: _ConditionPhotoTile(
-                  photo: photos[2],
-                  aspectRatio: 1.2,
-                ),
+                child: _ConditionPhotoTile(photo: photos[2], aspectRatio: 1.2),
               ),
             ],
           ),
@@ -57,17 +51,11 @@ class ConditionPhotoGallery extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _ConditionPhotoTile(
-                  photo: photos[1],
-                  aspectRatio: 1.2,
-                ),
+                child: _ConditionPhotoTile(photo: photos[1], aspectRatio: 1.2),
               ),
               Insets.sm.horizontalSpace,
               Expanded(
-                child: _ConditionPhotoTile(
-                  photo: photos[2],
-                  aspectRatio: 1.2,
-                ),
+                child: _ConditionPhotoTile(photo: photos[2], aspectRatio: 1.2),
               ),
             ],
           ),
@@ -94,7 +82,9 @@ class _ConditionPhotoTile extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: AppRadius.mdAll,
-          border: Border.all(color: AppColors.outlineVariant.withValues(alpha: 0.6)),
+          border: Border.all(
+            color: AppColors.outlineVariant.withValues(alpha: 0.6),
+          ),
           boxShadow: [
             BoxShadow(
               color: AppColors.ink.withValues(alpha: 0.06),

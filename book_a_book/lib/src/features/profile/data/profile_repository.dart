@@ -103,7 +103,6 @@ class ProfileRepository {
     });
   }
 
-
   Future<String> uploadAvatar({
     required int profileId,
     required Uint8List bytes,
@@ -123,13 +122,12 @@ class ProfileRepository {
       return _db.storage.from(Buckets.avatars).getPublicUrl(path);
     });
   }
-
-
 }
- final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
-    return ProfileRepository(ref.watch(supabaseAdapterProvider));
-  });
+
+final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
+  return ProfileRepository(ref.watch(supabaseAdapterProvider));
+});
 final currentProfileProvider = FutureProvider<Profile?>((ref) {
-    ref.watch(currentSessionProvider);
-    return ref.watch(profileRepositoryProvider).ensureCurrent();
-  });
+  ref.watch(currentSessionProvider);
+  return ref.watch(profileRepositoryProvider).ensureCurrent();
+});

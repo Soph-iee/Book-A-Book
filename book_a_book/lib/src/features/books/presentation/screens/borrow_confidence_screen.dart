@@ -28,10 +28,8 @@ class BorrowConfidenceScreen extends ConsumerWidget {
         child: AsyncValueView<Book>(
           value: asyncBook,
           onRetry: () => ref.invalidate(bookByIdProvider(bookId)),
-          builder: (book) => BorrowConfidenceContent(
-            book: book,
-            selection: selection,
-          ),
+          builder: (book) =>
+              BorrowConfidenceContent(book: book, selection: selection),
         ),
       ),
     );

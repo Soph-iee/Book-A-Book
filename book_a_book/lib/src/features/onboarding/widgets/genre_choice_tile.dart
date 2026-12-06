@@ -51,9 +51,13 @@ class GenreChoiceTile extends StatelessWidget {
               ),
             ),
             if (selected)
-               Align(
+              Align(
                 alignment: Alignment.topRight,
-                child: Icon(Icons.check_circle, color: AppColors.brandGreen, size: 24.sp),
+                child: Icon(
+                  Icons.check_circle,
+                  color: AppColors.brandGreen,
+                  size: 24.sp,
+                ),
               ),
             Align(
               alignment: Alignment.bottomLeft,

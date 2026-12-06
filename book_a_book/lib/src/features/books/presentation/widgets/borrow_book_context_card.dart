@@ -19,7 +19,9 @@ class BorrowBookContextCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerLow,
         borderRadius: AppRadius.mdAll,
-        border: Border.all(color: AppColors.outlineVariant.withValues(alpha: 0.4)),
+        border: Border.all(
+          color: AppColors.outlineVariant.withValues(alpha: 0.4),
+        ),
       ),
       child: Row(
         children: [
@@ -87,7 +89,9 @@ class LenderPreferenceCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.onboardingGreen,
         borderRadius: AppRadius.mdAll,
-        border: Border.all(color: AppColors.outlineVariant.withValues(alpha: 0.4)),
+        border: Border.all(
+          color: AppColors.outlineVariant.withValues(alpha: 0.4),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,9 +117,7 @@ class LenderPreferenceCard extends StatelessWidget {
                 Insets.xs.verticalSpace,
                 Text(
                   message,
-                  style: AppTextStyle.body.copyWith(
-                    color: AppColors.onSurface,
-                  ),
+                  style: AppTextStyle.body.copyWith(color: AppColors.onSurface),
                 ),
               ],
             ),

@@ -57,10 +57,7 @@ class _BorrowDateHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: Insets.md,
-        vertical: Insets.sm,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: Insets.md, vertical: Insets.sm),
       child: Row(
         children: [
           _HeaderButton(
@@ -86,9 +83,7 @@ class _BorrowDateHeader extends StatelessWidget {
             assetPath: 'assets/svg/borrow_share.svg',
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Sharing is not wired up yet.'),
-                ),
+                const SnackBar(content: Text('Sharing is not wired up yet.')),
               );
             },
           ),

@@ -84,7 +84,7 @@ class GenresGrid extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-            asyncGenres.when(
+          asyncGenres.when(
             loading: () => const GridSkeleton(),
             error: (_, _) => const GridError(),
             data: (genres) {

@@ -10,7 +10,6 @@ import 'escrow_stat.dart';
 import 'location_badge.dart';
 import 'owner_rating_row.dart';
 
-
 class BookCard extends StatelessWidget {
   const BookCard({
     super.key,

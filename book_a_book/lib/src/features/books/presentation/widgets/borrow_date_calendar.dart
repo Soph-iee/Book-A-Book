@@ -34,9 +34,10 @@ class BorrowDateCalendar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final firstAllowedMonth = DateTime(minimumDate.year, minimumDate.month);
-    final canGoPrevious = DateTime(month.year, month.month).isAfter(
-      firstAllowedMonth,
-    );
+    final canGoPrevious = DateTime(
+      month.year,
+      month.month,
+    ).isAfter(firstAllowedMonth);
     final firstDay = DateTime(month.year, month.month);
     final leadingDays = firstDay.weekday % 7;
     final gridStart = firstDay.subtract(Duration(days: leadingDays));
@@ -46,7 +47,9 @@ class BorrowDateCalendar extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: AppRadius.lgAll,
-        border: Border.all(color: AppColors.outlineVariant.withValues(alpha: 0.5)),
+        border: Border.all(
+          color: AppColors.outlineVariant.withValues(alpha: 0.5),
+        ),
         boxShadow: [
           BoxShadow(
             color: AppColors.ink.withValues(alpha: 0.06),
@@ -112,9 +115,7 @@ class BorrowDateCalendar extends StatelessWidget {
           Insets.lg.verticalSpace,
           Text(
             'Collection Time',
-            style: AppTextStyle.cardTitle.copyWith(
-              color: AppColors.onSurface,
-            ),
+            style: AppTextStyle.cardTitle.copyWith(color: AppColors.onSurface),
           ),
           Insets.md.verticalSpace,
           CollectionTimeSelector(

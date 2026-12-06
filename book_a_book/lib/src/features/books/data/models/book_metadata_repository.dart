@@ -51,7 +51,6 @@ class BookMetadataRepository {
   }
 }
 
-
 final bookMetadataRepositoryProvider = Provider<BookMetadataRepository>(
   (ref) => BookMetadataRepository(ref.watch(supabaseAdapterProvider)),
 );

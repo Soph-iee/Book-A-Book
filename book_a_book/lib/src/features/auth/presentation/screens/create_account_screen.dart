@@ -90,9 +90,9 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
 
     ref.listen(authViewModelProvider, (_, next) {
       next.whenOrNull(
-        error: (error, _) => ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(_messageFor(error))),
-        ),
+        error: (error, _) => ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_messageFor(error)))),
       );
     });
     ref.listen(currentSessionProvider, (previous, next) {

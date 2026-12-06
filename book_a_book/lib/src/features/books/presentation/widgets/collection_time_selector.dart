@@ -56,10 +56,7 @@ class _TimeChip extends StatelessWidget {
       borderRadius: AppRadius.pillAll,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
-        padding: EdgeInsets.symmetric(
-          horizontal: Insets.md,
-          vertical: 10.h,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: Insets.md, vertical: 10.h),
         decoration: BoxDecoration(
           color: selected
               ? AppColors.primary.withValues(alpha: 0.05)

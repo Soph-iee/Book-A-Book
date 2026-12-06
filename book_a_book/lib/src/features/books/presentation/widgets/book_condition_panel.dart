@@ -10,22 +10,10 @@ import 'condition_lender_note_card.dart';
 import 'condition_photo_gallery.dart';
 
 const _placeholderConditionPhotos = <ConditionPhoto>[
-  ConditionPhoto(
-    label: 'Front Cover',
-    placeholderAssetPath: '',
-  ),
-  ConditionPhoto(
-    label: 'Spine',
-    placeholderAssetPath: '',
-  ),
-  ConditionPhoto(
-    label: 'Back Cover',
-    placeholderAssetPath: '',
-  ),
-  ConditionPhoto(
-    label: 'Interior Pages',
-    placeholderAssetPath: '',
-  ),
+  ConditionPhoto(label: 'Front Cover', placeholderAssetPath: ''),
+  ConditionPhoto(label: 'Spine', placeholderAssetPath: ''),
+  ConditionPhoto(label: 'Back Cover', placeholderAssetPath: ''),
+  ConditionPhoto(label: 'Interior Pages', placeholderAssetPath: ''),
 ];
 
 const _placeholderChecklistItems = <String>[

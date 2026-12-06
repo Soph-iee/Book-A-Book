@@ -18,7 +18,6 @@ class EscrowStat extends StatelessWidget {
 
   final bool accent;
 
-
   @override
   Widget build(BuildContext context) {
     return Row(
