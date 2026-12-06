@@ -1,4 +1,3 @@
-import 'package:book_a_book/src/core/services/location_providers.dart';
 import 'package:book_a_book/src/core/theme/app_text_style.dart';
 import 'package:book_a_book/src/core/theme/app_theme.dart';
 import 'package:book_a_book/src/core/theme/color.dart';
@@ -41,8 +40,8 @@ class _LocationGateScreenState extends ConsumerState<LocationGateScreen> {
       _error = null;
     });
 
-    final service = ref.read(locationServiceProvider);
-    final result = await service.getCurrentLocation();
+    // final service = ref.read(locationServiceProvider);
+    // final result = await service.getCurrentLocation();
 
     if (!mounted) return;
 
