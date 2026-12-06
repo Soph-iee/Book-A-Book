@@ -1,3 +1,4 @@
+import 'package:book_a_book/src/core/router/router_enum.dart';
 import 'package:book_a_book/src/core/services/location_providers.dart';
 import 'package:book_a_book/src/core/theme/app_text_style.dart';
 import 'package:book_a_book/src/core/theme/app_theme.dart';
@@ -57,7 +58,7 @@ class LocationOnboardingScreen extends ConsumerStatefulWidget {
 class _LocationOnboardingScreenState
     extends ConsumerState<LocationOnboardingScreen> {
   late final TextEditingController _areaController;
-  bool _manual = false;
+  final bool _manual = false;
   bool _loading = false;
   String? _error;
 
@@ -202,20 +203,13 @@ class _LocationOnboardingScreenState
               icon: _manual ? Icons.arrow_forward : Icons.my_location_outlined,
               expand: true,
               isLoading: _loading,
-              onPressed: _loading
-                  ? null
-                  : (_manual ? _continueManually : _useLocation),
+              onPressed: () => context.go(AppRoute.signIn.path),
             ),
             TextLinkButton(
               label: _manual
                   ? 'Use my location instead'
                   : 'Enter my area manually',
-              onPressed: _loading
-                  ? null
-                  : () => setState(() {
-                      _manual = !_manual;
-                      _error = null;
-                    }),
+              onPressed: () => context.go(AppRoute.signIn.path),
             ),
           ],
         ),

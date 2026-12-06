@@ -43,7 +43,7 @@ class GenreChoiceTile extends StatelessWidget {
             Align(
               alignment: Alignment.topLeft,
               child: CircleAvatar(
-                radius: 26.w,
+                radius: 20.w,
                 backgroundColor: selected
                     ? AppColors.white
                     : AppColors.onboardingGreen,
@@ -51,9 +51,9 @@ class GenreChoiceTile extends StatelessWidget {
               ),
             ),
             if (selected)
-              const Align(
+               Align(
                 alignment: Alignment.topRight,
-                child: Icon(Icons.check_circle, color: AppColors.brandGreen),
+                child: Icon(Icons.check_circle, color: AppColors.brandGreen, size: 24.sp),
               ),
             Align(
               alignment: Alignment.bottomLeft,

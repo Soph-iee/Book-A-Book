@@ -7,10 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../../features/auth/presentation/screens/sign_in_screen.dart';
-import '../../features/auth/presentation/screens/sign_up_screen.dart';
+import '../../features/auth/presentation/screens/create_account_screen.dart';
 import '../../features/books/presentation/screens/book_detail_screen.dart';
+import '../../features/books/presentation/screens/borrow_confidence_screen.dart';
+import '../../features/books/presentation/screens/borrow_date_screen.dart';
 import '../../features/books/presentation/screens/books_screen.dart';
+import '../../features/books/presentation/screens/list_book_screen.dart';
+import '../../features/books/presentation/widgets/borrow_date_content.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/onboarding/presentation/location_gate_screen.dart';
 import '../supabase/supabase_providers.dart';
@@ -23,6 +26,23 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: AppRoute.onboardingWelcome.path,
 
     refreshListenable: refresh,
+    redirect: (_, state) {
+      final hasSession = ref.read(currentSessionProvider) != null;
+      final location = state.matchedLocation;
+      final isAuthRoute =
+          location == AppRoute.signIn.path || location == AppRoute.signUp.path;
+      final isOnboardingRoute = location.startsWith('/onboarding');
+      final isLocationGate = location == AppRoute.locationGate.path;
+
+      if (hasSession && (isOnboardingRoute || isLocationGate || isAuthRoute)) {
+        return AppRoute.home.path;
+      }
+      if (!hasSession && !isAuthRoute && !isOnboardingRoute) {
+        return AppRoute.onboardingWelcome.path;
+      }
+
+      return null;
+    },
     routes: [
       GoRoute(
         path: AppRoute.onboardingWelcome.path,
@@ -37,12 +57,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoute.signIn.path,
         name: AppRoute.signIn.name,
-        builder: (_, _) => const SignInScreen(),
+        builder: (_, _) => const CreateAccountScreen(isLogin: true),
       ),
       GoRoute(
         path: AppRoute.signUp.path,
         name: AppRoute.signUp.name,
-        builder: (_, _) => const SignUpScreen(),
+        builder: (_, _) => const CreateAccountScreen(isLogin: false),
       ),
 
       GoRoute(
@@ -57,6 +77,32 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoute.books.path,
         name: AppRoute.books.name,
         builder: (_, _) => const BooksScreen(),
+      ),
+      GoRoute(
+        path: AppRoute.listBook.path,
+        name: AppRoute.listBook.name,
+        builder: (_, _) => const ListBookScreen(),
+      ),
+      GoRoute(
+        path: AppRoute.borrowDates.path,
+        name: AppRoute.borrowDates.name,
+        builder: (_, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '');
+          if (id == null) return const InvalidBookRoute();
+          return BorrowDateScreen(bookId: id);
+        },
+      ),
+      GoRoute(
+        path: AppRoute.borrowConfidence.path,
+        name: AppRoute.borrowConfidence.name,
+        builder: (_, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '');
+          if (id == null) return const InvalidBookRoute();
+          final selection = state.extra is BorrowDateSelection
+              ? state.extra as BorrowDateSelection
+              : null;
+          return BorrowConfidenceScreen(bookId: id, selection: selection);
+        },
       ),
       GoRoute(
         path: AppRoute.bookDetail.path,

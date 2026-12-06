@@ -18,6 +18,7 @@ class BookCover extends StatelessWidget {
     this.badge,
     this.fit = BoxFit.cover,
     this.borderRadius,
+    this.placeholderAssetPath,
   });
 
   final String? imageUrl;
@@ -29,23 +30,31 @@ class BookCover extends StatelessWidget {
 
   final BoxFit fit;
   final BorderRadius? borderRadius;
+  final String? placeholderAssetPath;
 
   @override
   Widget build(BuildContext context) {
     final radius = borderRadius ?? AppRadius.smAll;
 
     // A book with a broken cover URL must not render as a grey void.
-    final fallback = Container(
-      width: width,
-      height: height,
-      color: AppColors.cream,
-      alignment: Alignment.center,
-      child: Icon(
-        Icons.menu_book_outlined,
-        size: 32.w,
-        color: AppColors.inkFaint,
-      ),
-    );
+    final fallback = placeholderAssetPath == null
+        ? Container(
+            width: width,
+            height: height,
+            color: AppColors.cream,
+            alignment: Alignment.center,
+            child: Icon(
+              Icons.menu_book_outlined,
+              size: 32.w,
+              color: AppColors.inkFaint,
+            ),
+          )
+        : Image.asset(
+            placeholderAssetPath!,
+            width: width,
+            height: height,
+            fit: fit,
+          );
 
     final image = imageUrl == null || imageUrl!.isEmpty
         ? fallback
@@ -54,8 +63,7 @@ class BookCover extends StatelessWidget {
             width: width,
             height: height,
             fit: fit,
-            placeholder: (_, _) =>
-                Container(width: width, height: height, color: AppColors.cream),
+            placeholder: (_, _) => fallback,
             errorWidget: (_, _, _) => fallback,
           );
 

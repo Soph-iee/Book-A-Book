@@ -27,10 +27,16 @@ class AuthViewModel extends AsyncNotifier<void> {
     required String email,
     required String password,
     required String name,
+    String? phoneNumber,
   }) async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
-      () => _repository.signUp(email: email, password: password, name: name),
+      () => _repository.signUp(
+        email: email,
+        password: password,
+        name: name,
+        phoneNumber: phoneNumber,
+      ),
     );
   }
 

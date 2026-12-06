@@ -17,6 +17,13 @@ class BookApiModel {
     this.aiSummary,
     this.genre,
     this.whyRead,
+    this.publicationYear,
+    this.description,
+    this.readerNote,
+    this.availableFrom,
+    this.availableUntil,
+    this.maxLendingDays,
+    this.meetupArea,
     this.tags,
     this.createdAt,
     this.owner,
@@ -33,6 +40,13 @@ class BookApiModel {
   final String? aiSummary;
   final String? genre;
   final String? whyRead;
+  final int? publicationYear;
+  final String? description;
+  final String? readerNote;
+  final DateTime? availableFrom;
+  final DateTime? availableUntil;
+  final int? maxLendingDays;
+  final String? meetupArea;
   final List<String>? tags;
   final DateTime? createdAt;
   final BookOwnerApiModel? owner;
@@ -49,6 +63,13 @@ class BookApiModel {
     aiSummary: map['ai_summary'] as String?,
     genre: map['genre'] as String?,
     whyRead: map['why_read'] as String?,
+    publicationYear: map['publication_year'] as int?,
+    description: map['description'] as String?,
+    readerNote: map['reader_note'] as String?,
+    availableFrom: Book.dateTime(map['available_from']),
+    availableUntil: Book.dateTime(map['available_until']),
+    maxLendingDays: map['max_lending_days'] as int?,
+    meetupArea: map['meetup_area'] as String?,
     tags: Book.stringList(map['tags']),
     createdAt: Book.dateTime(map['created_at']),
     owner: map['owner'] is Map<String, dynamic>
@@ -68,6 +89,13 @@ class BookApiModel {
     aiSummary: aiSummary,
     genre: genre,
     whyRead: whyRead,
+    publicationYear: publicationYear,
+    description: description,
+    readerNote: readerNote,
+    availableFrom: availableFrom,
+    availableUntil: availableUntil,
+    maxLendingDays: maxLendingDays,
+    meetupArea: meetupArea,
     tags: tags ?? const [],
     createdAt: createdAt,
     owner: owner?.toDomain(),

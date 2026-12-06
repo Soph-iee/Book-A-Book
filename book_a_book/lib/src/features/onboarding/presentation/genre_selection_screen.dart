@@ -22,7 +22,7 @@ class GenreSelectionScreen extends ConsumerWidget {
       iconColor: AppColors.primary,
     ),
     (name: 'Romance', icon: Icons.favorite, iconColor: AppColors.error),
-    (name: 'Self Help', icon: Icons.psychology, iconColor: AppColors.tertiary),
+    (name: 'Self Help', icon: Icons.psychology, iconColor: AppColors.primary),
     (name: 'Business', icon: Icons.trending_up, iconColor: AppColors.secondary),
     (
       name: 'Faith & Spirit',
@@ -38,18 +38,16 @@ class GenreSelectionScreen extends ConsumerWidget {
     final controller = ref.watch(onboardingControllerProvider);
     return Scaffold(
       backgroundColor: AppColors.surface,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const OnboardingTitle('What are you in the\nmood to read?'),
-            Insets.sm.verticalSpace,
-            const OnboardingBody(
-              'Pick a few genres and we’ll help your next great read find you.',
-            ),
-            Insets.lg.verticalSpace,
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
+      body: Column(
+        children: [
+          const OnboardingTitle('What are you in the\nmood to read?'),
+          Insets.sm.verticalSpace,
+          const OnboardingBody(
+            'Pick a few genres and we’ll help your next great read find you.',
+          ),
+          Insets.lg.verticalSpace,
+          Expanded(
+            child: GridView.builder(
               padding: EdgeInsets.only(bottom: Insets.md),
               itemCount: genres.length,
               gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
@@ -71,33 +69,33 @@ class GenreSelectionScreen extends ConsumerWidget {
                 );
               },
             ),
-            Text(
-              '${controller.selectedGenres.length} selected',
-              style: AppTextStyle.statLabel.copyWith(color: AppColors.inkMuted),
-            ),
-            Insets.sm.verticalSpace,
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.swipe, size: 20.w, color: AppColors.surfaceTint),
-                Insets.xs.horizontalSpace,
-                Text(
-                  'Swipe to continue, or tap below',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ],
-            ),
-            Insets.sm.verticalSpace,
+          ),
+          Text(
+            '${controller.selectedGenres.length} selected',
+            style: AppTextStyle.statLabel.copyWith(color: AppColors.inkMuted),
+          ),
+          Insets.sm.verticalSpace,
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.swipe, size: 20.w, color: AppColors.surfaceTint),
+              Insets.xs.horizontalSpace,
+              Text(
+                'Swipe to continue, or tap below',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+          Insets.sm.verticalSpace,
 
-            PrimaryButton(
-              label: 'See how it works',
-              icon: Icons.arrow_forward,
-              expand: true,
-              onPressed: onContinue,
-            ),
-            TextLinkButton(label: 'I’ll choose later', onPressed: onContinue),
-          ],
-        ),
+          PrimaryButton(
+            label: 'See how it works',
+            icon: Icons.arrow_forward,
+            expand: true,
+            onPressed: onContinue,
+          ),
+          TextLinkButton(label: 'I’ll choose later', onPressed: onContinue),
+        ],
       ),
     );
   }
